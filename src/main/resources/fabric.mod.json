@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "armoroff",
+  "version": "${version}",
+  "name": "Armor Toggle",
+  "description": "R tusu ile tum zirhi cikarir, tekrar basinca geri giyer.",
+  "authors": ["Sen"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.example.armoroff.ArmorOffClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
