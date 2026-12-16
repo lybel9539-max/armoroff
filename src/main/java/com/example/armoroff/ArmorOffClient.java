@@ -3,7 +3,7 @@ package com.example.armoroff;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
@@ -19,10 +19,8 @@ import java.util.List;
 
 public class ArmorOffClient implements ClientModInitializer {
 
-	// Oyuncu envanter menusunde zirh slotlari: 5=kask, 6=gogus, 7=pantolon, 8=bot
 	private static final int ARMOR_FIRST = 5;
 	private static final int ARMOR_LAST = 8;
-	// Envanter + hotbar slotlari: 9..44
 	private static final int INV_FIRST = 9;
 	private static final int INV_LAST = 44;
 
@@ -34,7 +32,7 @@ public class ArmorOffClient implements ClientModInitializer {
 		KeyMapping.Category category = KeyMapping.Category.register(
 				Identifier.fromNamespaceAndPath("armoroff", "main"));
 
-		toggleKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+		toggleKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
 				"key.armoroff.toggle",
 				InputConstants.Type.KEYSYM,
 				GLFW.GLFW_KEY_R,
@@ -62,7 +60,6 @@ public class ArmorOffClient implements ClientModInitializer {
 		}
 
 		if (wearingSomething) {
-			// ZIRHI CIKAR
 			savedArmor.clear();
 			for (int i = ARMOR_FIRST; i <= ARMOR_LAST; i++) {
 				ItemStack stack = menu.getSlot(i).getItem();
@@ -73,7 +70,6 @@ public class ArmorOffClient implements ClientModInitializer {
 			}
 			player.displayClientMessage(Component.literal("Zirh cikarildi"), true);
 		} else if (!savedArmor.isEmpty()) {
-			// ZIRHI GERI GIY
 			for (ItemStack wanted : savedArmor) {
 				for (int i = INV_FIRST; i <= INV_LAST; i++) {
 					ItemStack inSlot = menu.getSlot(i).getItem();
