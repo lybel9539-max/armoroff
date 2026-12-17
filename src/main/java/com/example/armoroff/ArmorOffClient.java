@@ -28,7 +28,7 @@ public class ArmorOffClient implements ClientModInitializer {
 	private static final int INV_LAST = 44;
 
 	// Her parca arasindaki bekleme (milisaniye). 1000 = 1 saniye
-	private static final long WEAR_DELAY_MS = 710;
+	private static final long WEAR_DELAY_MS = 200;
 	private static final long TAKEOFF_DELAY_MS = 150;
 
 	private record Action(boolean take, int slot, ItemStack stack) {}
