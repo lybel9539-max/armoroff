@@ -3,8 +3,8 @@
   "id": "armoroff",
   "version": "${version}",
   "name": "Armor Toggle",
-  "description": "R tusu ile tum zirhi cikarir, tekrar basinca geri giyer.",
-  "authors": ["Sen"],
+  "description": "Mod yapimcisi: Lybelv4. R tusu ile tum zirhi cikarir, tekrar basinca geri giyer.",
+  "authors": ["Lybelv4"],
   "license": "MIT",
   "environment": "client",
   "entrypoints": {
